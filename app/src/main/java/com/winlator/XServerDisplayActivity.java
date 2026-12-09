@@ -304,10 +304,22 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                 if (captureView.requestFocus()) captureView.requestPointerCapture();
             }
 
-            if (winHandler != null && clipboardManager != null && clipboardManager.hasPrimaryClip()) {
-                ClipData primaryClip = clipboardManager.getPrimaryClip();
-                if (primaryClip != null && primaryClip.getItemCount() > 0) {
-                    winHandler.setClipboardData(primaryClip.getItemAt(0).getText().toString());
+            if (winHandler != null && clipboardManager != null) {
+                try {
+                    if (clipboardManager.hasPrimaryClip()) {
+                        ClipData primaryClip = clipboardManager.getPrimaryClip();
+                        if (primaryClip != null && primaryClip.getItemCount() > 0) {
+                            // getText() returns null for non-text clipboard content
+                            // (images, URIs, intents). Never crash on focus change.
+                            CharSequence clipText = primaryClip.getItemAt(0).getText();
+                            if (clipText != null) {
+                                winHandler.setClipboardData(clipText.toString());
+                            }
+                        }
+                    }
+                }
+                catch (Exception e) {
+                    // Clipboard sync must never force close the app.
                 }
             }
         }
