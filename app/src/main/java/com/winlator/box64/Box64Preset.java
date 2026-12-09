@@ -8,7 +8,7 @@ public class Box64Preset {
     public static final String INTERMEDIATE = "INTERMEDIATE";
     public static final String PERFORMANCE = "PERFORMANCE";
     public static final String CUSTOM = "CUSTOM";
-    public static final String DEFAULT = PERFORMANCE;
+    public static final String DEFAULT = CONSERVATIVE; // MediaTek default: light & cool, fewer crashes than PERFORMANCE
     public final String id;
     public final String name;
 
